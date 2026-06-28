@@ -1,0 +1,185 @@
+/* ===========================
+   LIHAT.CSS — Daftar Pesanan
+   Theme: Cyberpunk Bright
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Jersey+25&family=Poppins:wght@300;400;600;700;900&family=Whisper&display=swap');
+
+:root {
+  --neon-yellow: #FFE600;
+  --neon-cyan:   #00F5FF;
+  --neon-pink:   #FF2D78;
+  --neon-green:  #39FF14;
+  --bg-base:     #F0F8FF;
+  --grid-color:  rgba(0,245,255,0.10);
+  --text-dark:   #0A0A1A;
+  --text-mid:    #1A1A3E;
+  --shadow-cyan: 0 0 20px rgba(0,245,255,0.4), 0 0 50px rgba(0,245,255,0.15);
+  --card-bg:    rgba(255,255,255,0.92);
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 15%, rgba(0,245,255,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(255,45,120,0.10) 0%, transparent 50%);
+  background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  padding: 20px 20px 60px;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 22px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(8px);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--text-dark);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--text-dark);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.back-btn:hover {
+  background: var(--neon-cyan);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--text-dark);
+}
+
+h1 {
+  font-family: 'Jersey 25', cursive;
+  font-size: 2.6rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-dark);
+  margin-bottom: 36px;
+  position: relative;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+.pesanan-wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kosong {
+  text-align: center;
+  color: rgba(26,26,62,0.4);
+  font-style: italic;
+  padding: 40px 0;
+}
+
+.pesanan-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 2px solid var(--neon-cyan);
+  border-radius: 4px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-cyan), 6px 6px 0 rgba(0,245,255,0.2);
+}
+
+.pesanan-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px dashed rgba(0,245,255,0.3);
+}
+
+.pesanan-id {
+  font-family: 'Jersey 25', cursive;
+  font-size: 1.2rem;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0,245,255,0.5);
+  font-weight: 700;
+}
+
+.pesanan-metode {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  background: rgba(0,245,255,0.12);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.pesanan-status {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.status-lunas {
+  background: var(--neon-green);
+  color: var(--text-dark);
+}
+
+.status-belum {
+  background: var(--neon-yellow);
+  color: var(--text-dark);
+}
+
+.status-dash {
+  background: #eee;
+  color: var(--text-mid);
+}
+
+.pesanan-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: var(--text-mid);
+}
+
+.pesanan-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  padding-top: 10px;
+  border-top: 1.5px solid rgba(0,245,255,0.2);
+}
